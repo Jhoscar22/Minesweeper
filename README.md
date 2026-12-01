@@ -11,6 +11,12 @@ The classic game, rebuilt from scratch in TypeScript with no framework. The game
 
 https://jhoscar22.github.io/Minesweeper/
 
+## Try the code in your browser
+
+[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/Jhoscar22/Minesweeper)
+
+Opens a ready-to-use VS Code with dependencies installed. Run `npm run dev` to play, or `npm test` to run the tests.
+
 ## Run it
 
 Requires [Node.js](https://nodejs.org) (current LTS).
