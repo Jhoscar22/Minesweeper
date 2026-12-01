@@ -7,7 +7,7 @@
   "postCreateCommand": "npm ci",
   "forwardPorts": [5173],
   "portsAttributes": {
-    "5173": { "label": "Vite dev server", "onAutoForward": "openPreview" }
+    "5173": { "label": "Vite dev server", "onAutoForward": "openBrowser" }
   },
   "customizations": {
     "vscode": { "extensions": ["vitest.explorer"] }
