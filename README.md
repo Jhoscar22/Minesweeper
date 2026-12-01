@@ -1,5 +1,7 @@
 # Minesweeper
 
+![Minesweeper gameplay](docs/demo.gif)
+
 The classic game, rebuilt from scratch in TypeScript with no framework. The game rules are pure functions with no DOM, and a thin UI layer draws them, so the game can be embedded anywhere with a single `mount()` call.
 
 - **Real rules:** the first click is always safe (mines are placed after it, never in the 3×3 around it), flood-fill reveal, chording, flags, win and loss
