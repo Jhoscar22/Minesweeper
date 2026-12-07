@@ -30,6 +30,7 @@ npm test             # run the tests once
 npm run test:watch   # re-run the tests on every change
 npm run build        # type-check and build static files into dist/
 npm run preview      # serve dist/ locally, exactly as it will be deployed
+npm run build:lib    # build the embeddable library into dist-lib/ (JS, CSS, type declarations)
 ```
 
 To try it on your phone, run `npm run dev -- --host` and open the "Network" URL on a device on the same Wi-Fi.
@@ -38,7 +39,8 @@ To try it on your phone, run `npm run dev -- --host` and open the "Network" URL 
 
 ```
 src/
-  main.ts            entry point: mounts the game into #app
+  main.ts            app entry point: mounts the game into #app
+  index.ts           library entry point: the public API (mount)
   core/              the rules: pure TypeScript, no DOM
     types.ts         the data model (Game, Cell, Position…). Start here
     game.ts          public API: newGame, reveal, chord, toggleFlag, queries
@@ -66,14 +68,23 @@ docs/
 3. `src/ui/mount.ts`: how it gets on screen
 4. `docs/ARCHITECTURE.md`: the big picture
 
-## Embedding
+## Use it as a library
+
+The game can be installed into another project straight from GitHub, pinned to a release tag:
+
+```bash
+npm install github:Jhoscar22/Minesweeper#v1.1.0
+```
+
+npm runs this repo's `prepare` script during the install, which builds the library (`dist-lib/`), so the host project receives compiled JavaScript, one CSS file and type declarations.
 
 ```ts
-import { mount } from "./ui/mount";
+import { mount } from "minesweeper";
+import "minesweeper/style.css";
 
 const unmount = mount(document.querySelector("#somewhere")!);
 // later, when the game should go away:
 unmount(); // removes the DOM, listeners and timer
 ```
 
-All styles live under `.minesweeper`, so they don't leak into the host page.
+`mount` is the only public export; everything else is internal. All styles live under `.minesweeper`, so they don't leak into the host page.
