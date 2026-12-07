@@ -58,6 +58,22 @@ Each entry: what was decided, why, and what was considered instead.
 
 **Theme colors are CSS custom properties under `.minesweeper`.** Switching themes later means changing variables, not rules, and a host page can override them.
 
+## Packaging
+
+**The game ships as a library built at install time, consumed as a git dependency pinned to a tag.** A `prepare` script builds `dist-lib/` when npm installs the package from GitHub, so the host receives compiled JS, CSS and type declarations, and each upgrade is a deliberate tag change. *Considered:*
+- **Consuming the TypeScript source directly** (`exports` pointing at `src/`): no build step, but the host compiles and type-checks this code with its own settings, coupling the two projects.
+- **Publishing to npm:** versioning and publishing overhead for a single consumer.
+- **Committing the built files:** generated files in history, easy to forget to rebuild.
+- **An iframe to the live page:** fixed heights, awkward focus handling, no shared styles.
+
+**One public entry point (`src/index.ts`) and a strict `exports` map.** What isn't exported is internal and can change without breaking hosts.
+
+**ES module output only.** The only consumer uses ES modules; the default UMD build (for `<script>` tags without modules) would be dead weight.
+
+**Separate config files for the library** (`vite.lib.config.ts`, `tsconfig.lib.json`). The app build that deploys to GitHub Pages stays untouched. `tsconfig.lib.json` uses `extends`, so shared compiler options live in one place.
+
+**`"private": true` stays.** It prevents an accidental `npm publish` and doesn't affect installing from git.
+
 ## Deferred
 
 - Keyboard navigation (arrow keys between cells): Later list.

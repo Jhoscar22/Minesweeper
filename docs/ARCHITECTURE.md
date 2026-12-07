@@ -91,4 +91,16 @@ The core stores the truth; the view derives the display from it. The core never 
 - **Core:** every rule, including properties checked over many random games (the first click is never a mine; mines are uniform).
 - **Randomness is injected** (`reveal(game, x, y, random)`), so tests pass a predictable sequence and get the same board every time.
 - **View:** the decision table above, row by row. Test games are built by hand as plain objects; no need to play to reach a state.
-- **Not yet automated:** the DOM layer. See the roadmap (end-to-end test with Playwright in M5).
+- **End to end:** Playwright plays the built app in Chromium (`e2e/`), on every pull request in CI.
+
+## Two build outputs
+
+| Output | Config | Folder | Used by |
+|---|---|---|---|
+| **App** | `vite.config.ts` | `dist/` | GitHub Pages (the playable page) |
+| **Library** | `vite.lib.config.ts` + `tsconfig.lib.json` | `dist-lib/` | Other projects that install the game |
+
+- **`src/index.ts` is the public API.** It re-exports `mount` and nothing else. `package.json` `exports` only exposes `.` (the JS and its types) and `./style.css`, so a host project cannot import internal files: they can change freely without breaking anyone.
+- **Vite builds the JavaScript** (ES module only) and pulls the CSS imported by `mount.ts` into a separate `minesweeper.css`, which the host imports explicitly.
+- **TypeScript builds the type declarations** (`emitDeclarationOnly`) into `dist-lib/types/`, mirroring `src/` (`rootDir: "src"`). `tsconfig.lib.json` extends `tsconfig.json` and only overrides what differs.
+- **`prepare` runs `build:lib`**, so the library is built whenever dependencies are installed: in this repo, in CI, and when another project installs the game from GitHub. `dist-lib/` is never committed; `files: ["dist-lib"]` limits the installed package to it.
