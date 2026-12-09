@@ -56,6 +56,8 @@ Each entry: what was decided, why, and what was considered instead.
 
 **`textContent`, never `innerHTML`.** No chance of injecting HTML.
 
+**The layout responds to its container, not to the viewport.** `mount` wraps the game in `.ms-root`, a full-width `container-type: inline-size` element, and the styles use `@container` queries to shrink cells (2rem → 1.75rem → 1.375rem) and padding when the space the host gives is narrow. The header wraps instead of squeezing: counters and the restart button never shrink, the difficulty select fills the leftover space or its own row. *Considered:* viewport media queries (an embedded game doesn't know how much of the viewport it gets; a host with gutters or a sidebar broke it below ~400px); making the card itself the container (size containment would collapse its content-sized width, and an element can't query itself).
+
 **Theme colors are CSS custom properties under `.minesweeper`.** Switching themes later means changing variables, not rules, and a host page can override them.
 
 ## Packaging

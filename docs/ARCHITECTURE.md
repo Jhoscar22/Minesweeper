@@ -84,6 +84,8 @@ The core stores the truth; the view derives the display from it. The core never 
 | `view.ts` | Cell display (pure) |
 | `difficulty.ts`, `format.ts` | Data and pure text helpers |
 
+**Responsive by container.** `mount()` puts the game inside a `.ms-root` element that fills whatever width the host gives it and is a size container (`container-type: inline-size`). The card (`.minesweeper`) keeps its content-sized width, and `@container` rules in `style.css` pick the cell size and padding from the available width. The board is centered in the card, and its wrapper scrolls horizontally when even the smallest cells don't fit (expert on a phone).
+
 `mount()` and `attachCellInput()` follow the same contract: **set something up, and return a function that undoes it.** That's what lets a host page remove the game without leaving listeners or timers behind.
 
 ## Testing

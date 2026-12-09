@@ -26,6 +26,7 @@ export function mount(root: HTMLElement): () => void {
     let renderedStatus: Game["status"] | null = null;
 
     // ─── Structure, built once ─────────────────────────────────────────────
+    const rootBox = el("div", "ms-root");
     const container = el("div", "minesweeper");
     const header = el("div", "ms-header");
     const counter = el("div", "ms-counter");
@@ -43,7 +44,8 @@ export function mount(root: HTMLElement): () => void {
     boardWrap.append(board);
 
     container.append(header, statusText, boardWrap);
-    root.append(container);
+    rootBox.append(container);
+    root.append(rootBox);
 
     const stopwatch = createStopwatch((seconds) => {
         timer.textContent = formatCounter(seconds);
@@ -153,6 +155,6 @@ export function mount(root: HTMLElement): () => void {
         detachInput();
         restart.removeEventListener("click", startNewGame);
         difficultySelect.removeEventListener("change", onDifficultyChange);
-        container.remove();
+        rootBox.remove();
     };
 }
